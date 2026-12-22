@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASCII Art — PDC11 ArtForge Studio</title>
+  <link rel="stylesheet" href="css/globalTheme.css" />
+  <link rel="stylesheet" href="css/studioLayout.css" />
+</head>
+<body>
+  <header class="studioHeader">
+    <a class="brandWrap" href="index.html"><span class="brandBadge">A</span><span>PDC11 ArtForge Studio</span></a>
+    <nav class="navMenu"><a class="navLink" href="index.html">Home</a><a class="navLink navLinkActive" href="ascii.html">ASCII Art</a><a class="navLink" href="sketch.html">Pencil Sketch</a><a class="navLink" href="pixel.html">Pixel Art</a><a class="navLink" href="dotart.html">Dot Art</a><a class="navLink" href="watercolor.html">Watercolor</a><a class="navLink" href="colorsplash.html">Color Splash</a><a class="navLink" href="textportrait.html">Text Portrait</a><a class="navLink" href="blueprint.html">Blueprint CAD</a><a class="navLink" href="cmyk.html">CMYK Halftone</a><a class="navLink" href="glitch.html">Glitch Scan</a><a class="navLink" href="duotone.html">Duotone Navy</a></nav>
+  </header>
+  <main class="pageContainer workspaceShell">
+    <aside class="sideRail">
+      <label class="uploadBox" for="imageInput">
+        <span class="uploadIcon">↑</span>
+        <span class="uploadTitle">Upload Image</span>
+        <span id="fileNameText" class="uploadMeta">PNG, JPG, WEBP</span>
+      </label>
+      <input id="imageInput" class="hiddenFileInput" type="file" accept="image/*" />
+      <label class="fieldBlock">
+        <span class="fieldRow"><span>Drawing Speed</span><strong id="speedValue">5x</strong></span>
+        <input id="speedSlider" type="range" min="1" max="10" value="5" />
+      </label>
+      <label class="toggleRow">
+        <span>Drawing Sound</span>
+        <input id="soundToggle" type="checkbox" />
+      </label>
+      
+      <div class="actionStack">
+        <button id="startBtn" class="primaryBtn" type="button">Start Drawing</button>
+        <button id="downloadPngBtn" class="ghostBtn" type="button" disabled>Download PNG</button>
+        <button id="downloadVideoBtn" class="ghostBtn" type="button" disabled>Download Video</button>
+      </div>
+      <div id="statusText" class="statusBar">Upload an image to begin.</div>
+    </aside>
+    <section class="stageCard">
+      <div class="stageHead"><span>Live Canvas · ASCII Art</span><span>HD Output</span></div>
+      <canvas id="outputCanvas" class="stageCanvas" width="1100" height="760"></canvas>
+    </section>
+  </main>
+  <script type="module">
+    import { bootStudio } from "./js/studioCore.js";
+    import { renderAscii } from "./js/modes/asciiMode.js";
+    bootStudio({ modeId: "ascii", render: renderAscii });
+  </script>
+</body>
+</html>
